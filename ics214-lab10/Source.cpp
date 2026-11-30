@@ -30,6 +30,8 @@ int main()
 		//three.set(3, 1);
 		//three.get(3);
 
+		std::cout << three << '\n';
+
 
 	}
 	catch (std::exception& e)

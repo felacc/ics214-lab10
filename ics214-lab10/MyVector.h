@@ -2,6 +2,7 @@
 #include "DebugNewOp.h"
 #include <stdexcept>
 #include <sstream>
+#include <ostream>
 
 class MyVector
 {
@@ -40,3 +41,5 @@ public:
 		pItems[validateIndex(index)] = value;
 	}
 };
+
+std::ostream& operator<<(std::ostream& output, const MyVector& vector);

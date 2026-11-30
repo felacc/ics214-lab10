@@ -1,6 +1,7 @@
 #include "MyVector.h"
 #include <stdexcept>
 #include <sstream>
+#include <ostream>
 
 int MyVector::validateIndex(int index) const
 {
@@ -24,5 +25,23 @@ int MyVector::validateSize(int size)
 	}
 
 	return size;
+}
+
+std::ostream& operator<<(std::ostream& output, const MyVector& vector)
+{
+	output << "[";
+
+	for (int i = 0; i < vector.size(); i++)
+	{
+		if (i > 0)
+		{
+			output << ", ";
+		}
+
+		output << vector.get(i);
+	}
+
+	output << "]";
+	return output;
 }
 
