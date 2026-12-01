@@ -3,6 +3,8 @@
 #include <stdexcept>
 #include <sstream>
 #include <ostream>
+#include <initializer_list>
+#include <cstddef>
 
 class MyVector
 {
@@ -14,32 +16,30 @@ private:
 
 	static int validateSize(int size);
 public:
-	
+
 	MyVector()
 		: m_size(0), pItems(nullptr)
 	{}
 
-	MyVector(int size)
-		: m_size(validateSize(size)), pItems(m_size > 0 ? new double[m_size] {} : nullptr)
-	{}
+	explicit MyVector(int size);
 
-	~MyVector()
-	{}
+	MyVector(std::initializer_list<double> list);
 
-	int size() const
-	{
-		return m_size;
-	}
+	MyVector(const MyVector& other);
 
-	double get(int index) const
-	{
-		return pItems[validateIndex(index)];
-	}
+	~MyVector() { delete[] pItems; }
+	
+	int size() const { return m_size; }
 
-	void set(int index, double value)
-	{
-		pItems[validateIndex(index)] = value;
-	}
+	double get(int index) const { return pItems[validateIndex(index)]; }
+
+	void set(int index, double value) { pItems[validateIndex(index)] = value; }
+
+	MyVector& operator=(const MyVector& other);
+
+	double& operator[](int index) { return pItems[validateIndex(index)]; };
+
+	const double& operator[](int index) const { return pItems[validateIndex(index)]; };
 };
 
 std::ostream& operator<<(std::ostream& output, const MyVector& vector);

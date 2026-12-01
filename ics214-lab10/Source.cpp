@@ -32,6 +32,27 @@ int main()
 
 		std::cout << three << '\n';
 
+		MyVector v1{ 1.5, 2.5 };
+
+		MyVector v2;
+
+		v2 = v1;
+
+		MyVector v{ 1.1, 1.2, 1.3 };
+		std::cout << v[0];
+		v[0] = 9.9;
+		std::cout << v[0];
+		
+		const MyVector constVector{ 3.3, 3.5 };
+		std::cout << constVector[0];
+		//constVector[0] = 1.1;
+		//MyVector num = 10;
+	 
+		//MyVector v3(v1);
+		// 
+		//v3.set(0, 9);
+		// 
+		//std::cout << v1 << v2 << v3;
 
 	}
 	catch (std::exception& e)
